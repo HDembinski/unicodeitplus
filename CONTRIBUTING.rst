@@ -106,6 +106,14 @@ Before you submit a pull request, check that it meets these guidelines:
    https://travis-ci.com/hdembinski/unicodeitplus/pull_requests
    and make sure that the tests pass for all supported Python versions.
 
+Updating the symbol table
+-------------------------
+
+After editing the symbol generator or ``extern/unimathsymbols.txt``, regenerate
+the bundled table from the repository root and commit it with the change::
+
+    $ python -X utf8 src/unicodeitplus/_make_data.py > src/unicodeitplus/data.py
+
 Tips
 ----
 

@@ -88,14 +88,7 @@ def _generate_sub_and_super_scripts() -> Dict[str, str]:
 
 
 def _generate_from_unimathsymbols_txt() -> Tuple[Dict[str, str], Set[str]]:
-    d = Path(__file__).parent
-    fn = None
-    while d.parent is not None:
-        d = d.parent
-        if (d / "extern").exists():
-            fn = d / "extern" / "unimathsymbols.txt"
-            break
-    assert fn is not None
+    fn = Path(__file__).resolve().parents[2] / "extern" / "unimathsymbols.txt"
 
     # Symbols extracted from extern/unimathsymbols.txt, which is under Copyright 2011 by
     # Günter Milde and licensed under the LaTeX Project Public License (LPPL)
@@ -214,9 +207,4 @@ def _has_arg(cls: bytes, category: bytes) -> bool:
 
 
 if __name__ == "__main__":
-    print(generate_data())
-else:
-    fn_data = Path(__file__).parent / "data.py"
-    if fn_data.stat().st_mtime < Path(__file__).stat().st_mtime:
-        with open(fn_data, "w") as f:
-            f.write(generate_data())
+    print(generate_data(), end="")
